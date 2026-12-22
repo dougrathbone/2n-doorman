@@ -20,8 +20,8 @@ pytest-homeassistant-custom-component==0.13.371
 # stable in minor releases, and with E,F,W,I,UP,B,SIM selected in pyproject.toml
 # a newly stabilised rule starts firing on unchanged source — turning main red
 # with no commit behind it. Because ci.yml runs `tests: needs: [..., lint]`,
-# that also skips the test job entirely. Bump this deliberately, not by drift,
-# and keep it identical to the version in .github/workflows/ci.yml.
+# that also skips the test job entirely. Bump this deliberately, not by drift;
+# .github/workflows/ci.yml reads this pin directly.
 ruff==0.17.6
 
 # PyTurboJPEG is a requirement of HA's built-in camera component (see its

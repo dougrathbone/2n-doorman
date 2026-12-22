@@ -33,12 +33,13 @@ jobs:
         with:
           python-version: "3.14"
           cache: pip
-      # Pinned to the same version as requirements_test.txt — keep the two in
-      # lockstep. An unpinned ruff picks up newly stabilised preview rules and
-      # fails main on unchanged source, which (via `needs: [..., lint]` below)
-      # silently skips the unit tests too.
+      # Read the exact ruff pin from requirements_test.txt so local and CI ruff
+      # stay in lockstep and Dependabot PRs test the bumped version directly.
+      # An unpinned ruff picks up newly stabilised preview rules and fails main
+      # on unchanged source, which (via `needs: [..., lint]` below) silently
+      # skips the unit tests too.
       - name: Install ruff
-        run: pip install ruff==0.16.10
+        run: pip install "$(grep -E '^ruff==' requirements_test.txt)"
       - name: Run ruff
         run: ruff check custom_components/ tests/
 

@@ -439,9 +439,9 @@ footers to commit messages. Keep commit messages focused on technical changes.
   a requirement: `homeassistant` 2026.10.0 declares `requires-python >= 3.14.2`
   and won't install below it. Ruff's `target-version` stays at `py312`
   deliberately and is a *different* number from the runner: see "Home Assistant
-  version compatibility" below. Ruff is pinned exactly in both
-  `requirements_test.txt` and `ci.yml`; keep the two identical. Run
-  `ruff check --fix` before committing.
+  version compatibility" below. Ruff is pinned exactly in
+  `requirements_test.txt` and `.github/workflows/ci.yml` reads that pin directly.
+  Run `ruff check --fix` before committing.
 - **Tests**: `pytest tests/ --ignore=tests/integration` for unit tests.
   Integration tests require Docker/Podman and a running HA instance.
 - **Releases**: commit `chore: bump version to X.Y.Z` (updating
